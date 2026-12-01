@@ -47,6 +47,6 @@ class Simplexe:
         return indice_max
 
 
-    def ligne_limitante(self):
+    #def ligne_limitante(self):
 
         
