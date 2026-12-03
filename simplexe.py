@@ -18,7 +18,7 @@ class Simplexe:
 
         for i in range(0, len(A)):
             x = []
-            print(self.A[i])
+            
             x.append(self.T[0][len(self.T[0]) - 1 - len(A) + i])
             
             for j in A[i]:
@@ -33,7 +33,6 @@ class Simplexe:
             x.append(self.d[i])
             
             self.T.append(x)
-            print(self.T)
 
         self.T.append([""] + z + [0 for i in range(len(A) + 1)]) 
 
@@ -73,4 +72,21 @@ class Simplexe:
         
         return j
 
-       
+    def echange(self, i: int, j: int) -> None:
+        """
+        Echange le nom de la ligne avec celle de la colonne du pivot
+        args :
+        i : id de la colonne du pivot
+        j : id de la ligne du pivot
+        """
+        self.T[j][0] = i
+
+    def pivot(self, i:int, j:int):
+        """
+        Effectue la technique du pivot sur le tableau autour de la valeur T[j][i].
+        args:
+        i : id de la colonne du pivot
+        j : id de la ligne du pivot
+        """
+        pass
+        
