@@ -6,7 +6,7 @@ class Simplexe:
         self.d = d
 
         # On crée des listes vides [] (ou list()) et non le type list
-        self.T = [[] for _ in range(len(A) + 2)]
+        self.T = [[]]
         
         columnNumber = len(A[0]) + len(A) + 2
         
@@ -16,14 +16,14 @@ class Simplexe:
             self.T[0].append(i)
         self.T[0].append("")
 
-        for i in range(len(A)):
+        for i in range(0, len(A)):
             x = []
-
+            print(self.A[i])
             x.append(self.T[0][len(self.T[0]) - 1 - len(A) + i])
-
+            
             for j in A[i]:
                 x.append(j)
-
+            
             for j in range(len(A)):
                 if j == i:
                     x.append(1)
@@ -31,12 +31,17 @@ class Simplexe:
                     x.append(0)
             
             x.append(self.d[i])
-            self.T[i + 1].append(x)
+            
+            self.T.append(x)
+            print(self.T)
 
-        self.T[len(self.T) - 1] = [""] + z + [0 for i in range(len(A) + 1)]
+        self.T.append([""] + z + [0 for i in range(len(A) + 1)]) 
 
 
-    def var_entrante(self):
+    def var_entrante(self) -> int:
+        """
+        Renvoie l'indice de la colonne pivot.
+        """
         indice_max = 0
         max_value = 0
 
@@ -47,6 +52,25 @@ class Simplexe:
         return indice_max
 
 
-    #def ligne_limitante(self):
+    def ligne_limitante(self, i:int) -> int:
+        """
+        Renvoi l'indice de la ligne pivot.
+        Arg :
+        i : indice de la colonne du pivot
+        """
+        j = 0
+        ratio_min = float('inf')
+        ratio = 0
 
+        for x in range(1, len(self.T) - 1):
+
+            ratio = self.T[x][len(self.T[x]) - 1]/self.T[x][i]
+
+            if ratio < ratio_min:
+
+                ratio_min = ratio
+                j = x
         
+        return j
+
+       
