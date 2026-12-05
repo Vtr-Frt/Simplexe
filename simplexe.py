@@ -36,6 +36,13 @@ class Simplexe:
 
         self.T.append([""] + z + [0 for i in range(len(A) + 1)]) 
 
+    def printT(self) -> None:
+        """
+        Affiche le tableau de manière plus lisible.
+        """
+        for ligne in self.T:
+            print(" ".join(f"{val:>4}" for val in ligne))
+        print("___")
 
     def var_entrante(self) -> int:
         """
@@ -45,7 +52,7 @@ class Simplexe:
         max_value = 0
 
         for i in range(0, len(self.T[len(self.T) - 1])):
-            if isinstance(self.T[len(self.T) - 1][i], int) and self.T[len(self.T) - 1][i] > max_value:
+            if isinstance(self.T[len(self.T) - 1][i], (float, int)) and self.T[len(self.T) - 1][i] > max_value:
                 indice_max = i
                 max_value = self.T[len(self.T) - 1][i]
         return indice_max
@@ -63,13 +70,16 @@ class Simplexe:
 
         for x in range(1, len(self.T) - 1):
 
+            if self.T[x][i] <= 0:
+                continue
+
             ratio = self.T[x][len(self.T[x]) - 1]/self.T[x][i]
 
             if ratio < ratio_min:
 
                 ratio_min = ratio
                 j = x
-        
+
         return j
 
     def echange(self, i: int, j: int) -> None:
@@ -79,8 +89,25 @@ class Simplexe:
         i : id de la colonne du pivot
         j : id de la ligne du pivot
         """
+        print(self.T[j][0], " <-> ", self.T[0][i])
         self.T[j][0] = i
 
+    def arret_simplexe(self) -> bool:
+        """
+        Fonction permettant l'arrêt du Simplexe.
+        Renvoit:
+        True -> tous les coefs de la dernière ligne sont négatifs ou nul
+        False -> il reste au moins un coef positif dans la dernière ligne
+        """
+        lastLigne = len(self.T) - 1
+
+        for j in range(1, len(self.T[lastLigne]) - 1):
+
+            if self.T[lastLigne][j] > 0:
+                return False
+            
+        return True
+            
     def pivot(self, i:int, j:int):
         """
         Effectue la technique du pivot sur le tableau autour de la valeur T[j][i].
@@ -88,5 +115,45 @@ class Simplexe:
         i : id de la colonne du pivot
         j : id de la ligne du pivot
         """
-        pass
-        
+        pivot = self.T[j][i]
+        ligneCompleted = [j]
+
+        for x in range(1, len(self.T[j])):
+            self.T[j][x] /= pivot
+
+        for y in range(1, len(self.T)):
+
+            if y in ligneCompleted:
+                continue
+
+            c = self.T[y][i]
+            for x in range(1, len(self.T[y])):
+                self.T[y][x] = self.T[y][x] - self.T[j][x] * c
+
+            ligneCompleted.append(y)
+
+    def solution(self):
+        """
+        Renvoi la valeur maximal de Z et les valeurs des variables de bases.
+        Return :
+        [Z, x1, x2, x3, ..., xn]
+        """
+        results = []
+
+        Z = abs(self.T[len(self.T) - 1][len(self.T[0]) - 1])
+        results.append(Z)
+
+        for i in range(1, len(self.A[0]) + 1):
+
+            value = 0
+
+            for ligne in range(1, len(self.T) - 1):
+
+                if self.T[0][i] == self.T[ligne][0]:
+
+                    value = self.T[ligne][len(self.T[ligne]) - 1]
+                    continue
+
+            results.append(value)
+
+        return results
