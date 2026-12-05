@@ -1,4 +1,4 @@
-from simplexe import Simplexe as Simplexe
+from simplexe import Simplexe
 
 # Initialisation des valeurs
 A = [[2,4,5,7], [1,1,2,2], [1,2,3,3]]
@@ -33,5 +33,7 @@ while not s1.arret_simplexe():
 
     s1.printT()
 
+# Résultats
 results = s1.solution()
+
 print(results)

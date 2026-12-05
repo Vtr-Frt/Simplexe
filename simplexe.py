@@ -1,3 +1,5 @@
+from fractions import Fraction
+
 class Simplexe:
 
     def __init__(self, A, z, d):
@@ -41,7 +43,7 @@ class Simplexe:
         Affiche le tableau de manière plus lisible.
         """
         for ligne in self.T:
-            print(" ".join(f"{val:>4}" for val in ligne))
+            print(" ".join(f"{str(val):>4}" for val in ligne))
         print("___")
 
     def var_entrante(self) -> int:
@@ -52,7 +54,7 @@ class Simplexe:
         max_value = 0
 
         for i in range(0, len(self.T[len(self.T) - 1])):
-            if isinstance(self.T[len(self.T) - 1][i], (float, int)) and self.T[len(self.T) - 1][i] > max_value:
+            if isinstance(self.T[len(self.T) - 1][i], (float, int, Fraction)) and self.T[len(self.T) - 1][i] > max_value:
                 indice_max = i
                 max_value = self.T[len(self.T) - 1][i]
         return indice_max
@@ -115,7 +117,7 @@ class Simplexe:
         i : id de la colonne du pivot
         j : id de la ligne du pivot
         """
-        pivot = self.T[j][i]
+        pivot = Fraction(self.T[j][i])
         ligneCompleted = [j]
 
         for x in range(1, len(self.T[j])):
